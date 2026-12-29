@@ -23,7 +23,7 @@ const base =
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    'bg-[var(--color-accent)] border-[var(--color-accent)] text-white hover:bg-[var(--color-accent-2)] hover:border-[var(--color-accent-2)] active:scale-[0.98]',
+    'bg-[var(--color-accent)] border-[var(--color-accent)] text-[#1a1200] hover:bg-[var(--color-accent-2)] hover:border-[var(--color-accent-2)] active:scale-[0.98]',
   secondary:
     'bg-[var(--color-surface-2)] border-[var(--color-border)] text-[var(--color-ink)] hover:bg-[var(--color-surface-3)] hover:border-[var(--color-border-2)] active:scale-[0.98]',
   ghost:

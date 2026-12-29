@@ -50,7 +50,7 @@ export function NavBar({ onOpenPalette, onOpenTerminal }: NavBarProps) {
           className="flex items-center gap-2 group"
           aria-label="Firaol Tesfaye — home"
         >
-          <span className="size-8 rounded-lg bg-[var(--color-accent)] flex items-center justify-center text-white font-bold text-sm select-none group-hover:scale-105 transition-transform">
+          <span className="size-8 rounded-lg bg-[var(--color-accent)] flex items-center justify-center text-[#1a1200] font-bold text-sm select-none group-hover:scale-105 transition-transform">
             FT
           </span>
           <span className="hidden sm:block font-semibold text-[var(--color-ink)] text-sm tracking-tight">

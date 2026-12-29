@@ -35,7 +35,7 @@ export function AdminShell() {
       {/* Brand */}
       <div className="px-4 py-5 border-b border-[var(--color-border)]">
         <div className="flex items-center gap-2">
-          <span className="size-8 rounded-lg bg-[var(--color-accent)] flex items-center justify-center text-white font-bold text-sm select-none">
+          <span className="size-8 rounded-lg bg-[var(--color-accent)] flex items-center justify-center text-[#1a1200] font-bold text-sm select-none">
             FT
           </span>
           <div>

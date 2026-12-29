@@ -28,7 +28,7 @@ export function AdminLogin({ onSuccess }: AdminLoginProps) {
       <div className="w-full max-w-sm">
         <div className="mb-8 text-center">
           <div className="inline-flex size-12 items-center justify-center rounded-xl bg-[var(--color-accent)] mb-4">
-            <Lock className="size-6 text-white" />
+            <Lock className="size-6 text-[#1a1200]" />
           </div>
           <h1 className="text-2xl font-semibold text-[var(--color-ink)]">Admin Sign In</h1>
           <p className="mt-1 text-sm text-[var(--color-ink-2)]">Firaol Tesfaye Portfolio</p>

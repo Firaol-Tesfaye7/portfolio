@@ -30,7 +30,7 @@ export function Footer({ onOpenTerminal }: FooterProps) {
           {/* Brand */}
           <div>
             <div className="flex items-center gap-2 mb-4">
-              <span className="size-8 rounded-lg bg-[var(--color-accent)] flex items-center justify-center text-white font-bold text-sm select-none">
+              <span className="size-8 rounded-lg bg-[var(--color-accent)] flex items-center justify-center text-[#1a1200] font-bold text-sm select-none">
                 FT
               </span>
               <span className="font-semibold text-[var(--color-ink)] text-sm">Firaol Tesfaye</span>

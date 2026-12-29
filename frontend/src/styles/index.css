@@ -31,9 +31,9 @@
   --color-ink-2:       #8b949e;
   --color-ink-3:       #58667a;
 
-  --color-accent:      #4493f8;
-  --color-accent-2:    #58a6ff;
-  --color-accent-dim:  #1a3a5c;
+  --color-accent:      #c9a84c;
+  --color-accent-2:    #e2ba5f;
+  --color-accent-dim:  #2c2010;
 
   --color-violet:      #a371f7;
   --color-violet-dim:  #2a1f4a;
@@ -63,9 +63,9 @@
   --color-ink-2:       #656d76;
   --color-ink-3:       #8c959f;
 
-  --color-accent:      #0969da;
-  --color-accent-2:    #0860ca;
-  --color-accent-dim:  #ddeeff;
+  --color-accent:      #b8860b;
+  --color-accent-2:    #c99a2e;
+  --color-accent-dim:  #fdf3d0;
 
   --color-violet:      #8250df;
   --color-violet-dim:  #f2e9ff;
@@ -140,7 +140,7 @@ body {
 
 /* ─── Gradient text ─────────────────────────────────────────────────────── */
 .gradient-text {
-  background: linear-gradient(135deg, var(--color-accent-2) 0%, var(--color-violet) 100%);
+  background: linear-gradient(135deg, #e2ba5f 0%, #c9a84c 50%, #a07828 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
