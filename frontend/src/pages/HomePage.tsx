@@ -1,7 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
+import { useState } from 'react';
 import { Link } from 'react-router';
 import { motion } from 'framer-motion';
-import { ArrowRight, ExternalLink, Send, Terminal, Zap, Shield, Globe, Cpu, Database, Eye } from 'lucide-react';
+import { ArrowRight, ExternalLink, Send, Terminal as TerminalIcon, Zap, Shield, Globe, Cpu, Database, Eye } from 'lucide-react';
 import { PageShell, PageContainer } from '../components/layout/PageShell';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
@@ -9,6 +10,7 @@ import { StatusBadge } from '../components/ui/StatusBadge';
 import { Reveal } from '../components/ui/Reveal';
 import { SectionHeading } from '../components/ui/SectionHeading';
 import { SkeletonCard } from '../components/ui/Skeleton';
+import { Terminal } from '../components/features/Terminal';
 import { fetchProjects } from '../lib/api';
 import { stagger, fadeUp, inViewport } from '../lib/motion';
 import { useReducedMotion } from '../hooks/useReducedMotion';
@@ -70,7 +72,7 @@ const interests = [
   { icon: <Globe className="size-5" />,    label: 'Full-Stack Development', color: 'accent' },
   { icon: <Shield className="size-5" />,   label: 'Cybersecurity',          color: 'red' },
   { icon: <Cpu className="size-5" />,      label: 'Software Architecture',  color: 'violet' },
-  { icon: <Terminal className="size-5" />, label: 'Desktop Applications',   color: 'cyan' },
+  { icon: <TerminalIcon className="size-5" />, label: 'Desktop Applications',   color: 'cyan' },
   { icon: <Eye className="size-5" />,      label: 'AI & Computer Vision',   color: 'green' },
   { icon: <Database className="size-5" />, label: 'Database Engineering',   color: 'amber' },
 ] as const;
@@ -86,6 +88,7 @@ const colorMap = {
 
 export function HomePage() {
   const reduced = useReducedMotion();
+  const [terminalOpen, setTerminalOpen] = useState(false);
   const { data, isLoading } = useQuery({
     queryKey: ['projects', 'featured'],
     queryFn: () => fetchProjects({ sort: 'featured', pageSize: 3 }),
@@ -94,6 +97,8 @@ export function HomePage() {
 
   return (
     <PageShell>
+      {/* Terminal (page-level instance for hero button) */}
+      <Terminal open={terminalOpen} onClose={() => setTerminalOpen(false)} />
       {/* ── HERO ─────────────────────────────────────────────────────────── */}
       <section className="relative min-h-dvh flex items-center overflow-hidden">
         {/* Background grid */}
@@ -147,6 +152,10 @@ export function HomePage() {
               </Button>
               <Button variant="secondary" size="lg" asChild>
                 <Link to="/about">About Me</Link>
+              </Button>
+              <Button variant="ghost" size="lg" onClick={() => setTerminalOpen(true)} title="Open terminal (Ctrl+`)">
+                <TerminalIcon className="size-4" />
+                <span className="hidden sm:inline">Terminal</span>
               </Button>
             </motion.div>
             <motion.div

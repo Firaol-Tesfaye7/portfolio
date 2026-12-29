@@ -16,9 +16,10 @@ const NAV_LINKS = [
 
 interface NavBarProps {
   onOpenPalette?: () => void;
+  onOpenTerminal?: () => void;
 }
 
-export function NavBar({ onOpenPalette }: NavBarProps) {
+export function NavBar({ onOpenPalette, onOpenTerminal }: NavBarProps) {
   const { theme, toggle } = useTheme();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -100,6 +101,16 @@ export function NavBar({ onOpenPalette }: NavBarProps) {
               <span className="hidden lg:inline">Cmd+K</span>
             </button>
           )}
+          {onOpenTerminal && (
+            <button
+              onClick={onOpenTerminal}
+              className="hidden sm:flex items-center gap-2 px-3 h-8 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-2)] text-xs text-[var(--color-ink-3)] hover:text-[var(--color-ink)] hover:border-[var(--color-border-2)] transition-colors"
+              aria-label="Open terminal"
+              title="Terminal (Ctrl+`)"
+            >
+              <span className="hidden lg:inline font-mono text-[10px]">&gt;_</span>
+            </button>
+          )}
           <button
             onClick={toggle}
             className="flex size-9 items-center justify-center rounded-lg border border-[var(--color-border)] text-[var(--color-ink-2)] hover:text-[var(--color-ink)] hover:bg-[var(--color-surface-2)] transition-colors"
@@ -158,6 +169,17 @@ export function NavBar({ onOpenPalette }: NavBarProps) {
                   >
                     <Terminal className="size-4" />
                     Command Palette
+                  </button>
+                </li>
+              )}
+              {onOpenTerminal && (
+                <li>
+                  <button
+                    onClick={() => { setOpen(false); onOpenTerminal(); }}
+                    className="flex w-full items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg text-[var(--color-ink-2)] hover:text-[var(--color-ink)] hover:bg-[var(--color-surface-2)] transition-colors font-mono"
+                  >
+                    <span className="size-4 flex items-center justify-center text-xs">&gt;_</span>
+                    Terminal
                   </button>
                 </li>
               )}

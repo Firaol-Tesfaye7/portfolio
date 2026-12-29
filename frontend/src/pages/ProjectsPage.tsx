@@ -12,11 +12,11 @@ import { StatusBadge } from '../components/ui/StatusBadge';
 import { EmptyState } from '../components/ui/EmptyState';
 import { SkeletonCard } from '../components/ui/Skeleton';
 import { Reveal } from '../components/ui/Reveal';
+import { ArchitectureViewer } from '../components/features/ArchitectureViewer';
 import { stagger, fadeUp, inViewport } from '../lib/motion';
 import { fetchProjects, fetchCategories, fetchTechnologies, fetchProject } from '../lib/api';
 import type { ProjectStatus } from '@portfolio/shared';
 import { PROJECT_STATUSES } from '@portfolio/shared';
-
 const PAGE_SIZE = 9;
 
 /* ── Project detail view ────────────────────────────────────────────────── */
@@ -99,6 +99,16 @@ function ProjectDetail({ slug }: { slug: string }) {
             ))}
           </div>
         </Reveal>
+
+        {/* Architecture viewer */}
+        {!!data.architecture && (
+          <Reveal className="mb-10">
+            <ArchitectureViewer
+              architecture={data.architecture}
+              fallback={data.sections.find((s) => s.kind === 'architecture')?.body}
+            />
+          </Reveal>
+        )}
 
         {/* Sections */}
         <div className="grid gap-8 lg:grid-cols-3">

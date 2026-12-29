@@ -1,4 +1,4 @@
-import { ExternalLink, Send } from 'lucide-react';
+import { ExternalLink, Send, Terminal } from 'lucide-react';
 import { NavLink } from 'react-router';
 
 const year = new Date().getFullYear();
@@ -17,7 +17,9 @@ const sections = [
   },
 ];
 
-export function Footer() {
+interface FooterProps { onOpenTerminal?: () => void; }
+
+export function Footer({ onOpenTerminal }: FooterProps) {
   return (
     <footer
       className="mt-32 border-t border-[var(--color-border)] bg-[var(--color-surface)]"
@@ -96,9 +98,20 @@ export function Footer() {
           <p className="text-xs text-[var(--color-ink-3)]">
             © {year} Firaol Tesfaye. All rights reserved.
           </p>
-          <p className="text-xs text-[var(--color-ink-3)]">
-            Built with React, TypeScript, Tailwind CSS &amp; Framer Motion.
-          </p>
+          <div className="flex items-center gap-4">
+            {onOpenTerminal && (
+              <button
+                onClick={onOpenTerminal}
+                className="flex items-center gap-1.5 text-xs text-[var(--color-ink-3)] hover:text-[var(--color-ink)] transition-colors font-mono"
+                aria-label="Open terminal"
+              >
+                <Terminal className="size-3" /> terminal
+              </button>
+            )}
+            <p className="text-xs text-[var(--color-ink-3)]">
+              Built with React, TypeScript, Tailwind CSS &amp; Framer Motion.
+            </p>
+          </div>
         </div>
       </div>
     </footer>

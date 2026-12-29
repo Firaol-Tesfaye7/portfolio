@@ -21,9 +21,10 @@ interface Command {
 interface CommandPaletteProps {
   open: boolean;
   onClose: () => void;
+  onOpenTerminal?: () => void;
 }
 
-export function CommandPalette({ open, onClose }: CommandPaletteProps) {
+export function CommandPalette({ open, onClose, onOpenTerminal }: CommandPaletteProps) {
   const navigate = useNavigate();
   const { theme, toggle } = useTheme();
   const [query, setQuery] = useState('');
@@ -41,6 +42,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
     { id: 'journey',  group: 'Navigate', label: 'Journey',       description: 'Development timeline',     icon: <Map className="size-4" />,       action: () => navigate_('/journey') },
     { id: 'contact',  group: 'Navigate', label: 'Contact',       description: 'Get in touch',             icon: <Mail className="size-4" />,      action: () => navigate_('/contact') },
     { id: 'theme',    group: 'Actions',  label: `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`, icon: theme === 'dark' ? <Sun className="size-4" /> : <Moon className="size-4" />, action: () => { toggle(); onClose(); } },
+    { id: 'terminal', group: 'Actions',  label: 'Open Terminal', description: 'Interactive command-line interface (Ctrl+`)', icon: <ArrowRight className="size-4" />, action: () => { onClose(); onOpenTerminal?.(); } },
     { id: 'github',   group: 'Links',    label: 'Open GitHub',   description: 'github.com/Firaol-Tesfaye7', icon: <ExternalLink className="size-4" />, action: () => { window.open('https://github.com/Firaol-Tesfaye7', '_blank'); onClose(); } },
   ];
 
