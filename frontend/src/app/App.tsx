@@ -40,8 +40,8 @@ function PublicShell() {
   const [paletteOpen, setPaletteOpen]   = useState(false);
   const [terminalOpen, setTerminalOpen] = useState(false);
 
-  const openPalette  = useCallback(() => setPaletteOpen(true),  []);
-  const closePalette = useCallback(() => setPaletteOpen(false), []);
+  const openPalette   = useCallback(() => setPaletteOpen(true),  []);
+  const closePalette  = useCallback(() => setPaletteOpen(false), []);
   const openTerminal  = useCallback(() => setTerminalOpen(true),  []);
   const closeTerminal = useCallback(() => setTerminalOpen(false), []);
 
@@ -53,14 +53,14 @@ function PublicShell() {
       <NavBar onOpenPalette={openPalette} onOpenTerminal={openTerminal} />
       <AnimatePresence mode="wait" initial={false}>
         <Routes location={location} key={location.pathname}>
-          <Route path="/"              element={<HomePage />}    />
-          <Route path="/about"         element={<AboutPage />}   />
-          <Route path="/projects"      element={<ProjectsPage />} />
+          <Route path="/"               element={<HomePage />}     />
+          <Route path="/about"          element={<AboutPage />}    />
+          <Route path="/projects"       element={<ProjectsPage />} />
           <Route path="/projects/:slug" element={<ProjectsPage />} />
-          <Route path="/skills"        element={<SkillsPage />}  />
-          <Route path="/journey"       element={<JourneyPage />} />
-          <Route path="/contact"       element={<ContactPage />} />
-          <Route path="*"              element={<NotFoundPage />} />
+          <Route path="/skills"         element={<SkillsPage />}   />
+          <Route path="/journey"        element={<JourneyPage />}  />
+          <Route path="/contact"        element={<ContactPage />}  />
+          <Route path="*"               element={<NotFoundPage />} />
         </Routes>
       </AnimatePresence>
       <Footer onOpenTerminal={openTerminal} />
@@ -70,13 +70,15 @@ function PublicShell() {
   );
 }
 
+/** Admin section — wrapped in its own auth provider and guard. */
 function AdminArea() {
   return (
     <AdminAuthProvider>
       <AdminGuard>
+        {/* AdminShell renders <Outlet /> for the matched child route */}
         <Routes>
-          <Route path="/admin" element={<AdminShell />}>
-            <Route index element={<AdminOverview />} />
+          <Route element={<AdminShell />}>
+            <Route index          element={<AdminOverview />} />
             <Route path="projects" element={<AdminProjects />} />
             <Route path="messages" element={<AdminMessages />} />
             <Route path="skills"   element={<AdminSkills />}   />
@@ -96,7 +98,9 @@ export function App() {
         <ErrorBoundary>
           <BrowserRouter>
             <Routes>
+              {/* /admin and all sub-routes handled by AdminArea */}
               <Route path="/admin/*" element={<AdminArea />} />
+              {/* Everything else goes to the public shell */}
               <Route path="/*"       element={<PublicShell />} />
             </Routes>
           </BrowserRouter>
