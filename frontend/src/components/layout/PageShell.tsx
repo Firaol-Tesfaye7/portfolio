@@ -31,7 +31,7 @@ export function PageShell({ children, className }: PageShellProps) {
 /** Constrained centred column used by most pages. */
 export function PageContainer({ children, className }: PageShellProps) {
   return (
-    <div className={`mx-auto max-w-6xl px-4 sm:px-6 pt-24 pb-20 ${className ?? ''}`}>
+    <div id="main-content" className={`mx-auto max-w-6xl px-4 sm:px-6 pt-24 pb-20 ${className ?? ''}`}>
       {children}
     </div>
   );

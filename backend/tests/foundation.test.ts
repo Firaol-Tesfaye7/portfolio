@@ -25,6 +25,9 @@ test('health responds with security headers', async () => {
   assert.equal(res.status, 200);
   assert.deepEqual(await res.json(), { status: 'ok' });
   assert.equal(res.headers.get('x-content-type-options'), 'nosniff');
+  assert.equal(res.headers.get('x-frame-options'), 'DENY');
+  assert.ok(res.headers.get('content-security-policy')?.includes("frame-ancestors 'none'"));
+  assert.ok(res.headers.get('permissions-policy')?.includes('geolocation=()'));
   assert.equal(res.headers.get('x-powered-by'), null);
 });
 
@@ -50,6 +53,13 @@ test('environment validation names bad variables but not values', () => {
   assert.throws(
     () => loadEnv({ DATABASE_URL: 'secret-value', WEB_ORIGIN: 'http://localhost:5173', SESSION_SECRET: 'x'.repeat(32) }),
     (e: Error) => e.message.includes('DATABASE_URL') && !e.message.includes('secret-value'),
+  );
+});
+
+test('SESSION_SECRET must be at least 32 characters', () => {
+  assert.throws(
+    () => loadEnv({ DATABASE_URL: 'postgresql://a:b@c/d', WEB_ORIGIN: 'http://localhost:5173', SESSION_SECRET: 'tooshort' }),
+    (e: Error) => e.message.includes('SESSION_SECRET'),
   );
 });
 

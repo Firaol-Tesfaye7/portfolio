@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Admin dashboard — not for indexing
+Disallow: /admin/
+
+Sitemap: https://firaol.dev/sitemap.xml
