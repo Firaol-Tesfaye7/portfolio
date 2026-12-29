@@ -1,13 +1,160 @@
 @import 'tailwindcss';
 
+/* ─── Design tokens ─────────────────────────────────────────────────────── */
 @theme {
-  --color-surface: #0b0d12;
-  --color-ink: #eceef3;
-  --color-accent: #5b9dff;
-  --font-display: 'Iowan Old Style', Georgia, serif;
+  /* Typefaces */
+  --font-display: 'Inter', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, monospace;
+
+  /* Type scale */
+  --text-xs:   0.75rem;
+  --text-sm:   0.875rem;
+  --text-base: 1rem;
+  --text-lg:   1.125rem;
+  --text-xl:   1.25rem;
+  --text-2xl:  1.5rem;
+  --text-3xl:  1.875rem;
+  --text-4xl:  2.25rem;
+  --text-5xl:  3rem;
+  --text-6xl:  3.75rem;
+  --text-7xl:  4.5rem;
+
+  /* ── Dark palette (default) ── */
+  --color-bg:          #080a0f;
+  --color-surface:     #0d1117;
+  --color-surface-2:   #131920;
+  --color-surface-3:   #1a2332;
+  --color-border:      #1e2d3d;
+  --color-border-2:    #253448;
+
+  --color-ink:         #e6edf3;
+  --color-ink-2:       #8b949e;
+  --color-ink-3:       #58667a;
+
+  --color-accent:      #4493f8;
+  --color-accent-2:    #58a6ff;
+  --color-accent-dim:  #1a3a5c;
+
+  --color-violet:      #a371f7;
+  --color-violet-dim:  #2a1f4a;
+  --color-cyan:        #39d0d8;
+  --color-cyan-dim:    #0d2e35;
+  --color-green:       #3fb950;
+  --color-green-dim:   #0d2e17;
+  --color-amber:       #d29922;
+  --color-amber-dim:   #2e2008;
+  --color-red:         #f85149;
+  --color-red-dim:     #3a1010;
+
+  /* Semantic */
+  --color-nav-bg:      rgba(8, 10, 15, 0.85);
+}
+
+/* ─── Light theme override ──────────────────────────────────────────────── */
+[data-theme='light'] {
+  --color-bg:          #ffffff;
+  --color-surface:     #f6f8fa;
+  --color-surface-2:   #eaeef2;
+  --color-surface-3:   #dde3ea;
+  --color-border:      #d0d7de;
+  --color-border-2:    #bac1cb;
+
+  --color-ink:         #1f2328;
+  --color-ink-2:       #656d76;
+  --color-ink-3:       #8c959f;
+
+  --color-accent:      #0969da;
+  --color-accent-2:    #0860ca;
+  --color-accent-dim:  #ddeeff;
+
+  --color-violet:      #8250df;
+  --color-violet-dim:  #f2e9ff;
+  --color-cyan:        #0598a0;
+  --color-cyan-dim:    #d6f8fa;
+  --color-green:       #1a7f37;
+  --color-green-dim:   #d2f9d2;
+  --color-amber:       #9a6700;
+  --color-amber-dim:   #fff8c5;
+  --color-red:         #d1242f;
+  --color-red-dim:     #ffd4d2;
+
+  --color-nav-bg:      rgba(255, 255, 255, 0.90);
+}
+
+/* ─── Base reset ────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 body {
-  background: var(--color-surface);
+  background-color: var(--color-bg);
   color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  min-height: 100dvh;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ─── Focus ring ────────────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* ─── Selection ─────────────────────────────────────────────────────────── */
+::selection {
+  background-color: var(--color-accent-dim);
+  color: var(--color-ink);
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--color-bg); }
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-2);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--color-ink-3); }
+
+/* ─── Typography helpers ────────────────────────────────────────────────── */
+.font-mono { font-family: var(--font-mono); }
+
+/* ─── Gradient text ─────────────────────────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-accent-2) 0%, var(--color-violet) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Glass surface ─────────────────────────────────────────────────────── */
+.glass {
+  background: rgba(13, 17, 23, 0.7);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid var(--color-border);
+}
+[data-theme='light'] .glass {
+  background: rgba(246, 248, 250, 0.85);
+}
+
+/* ─── Code block ────────────────────────────────────────────────────────── */
+code, kbd, samp, pre {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
 }
