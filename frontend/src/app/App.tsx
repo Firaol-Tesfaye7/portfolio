@@ -11,6 +11,18 @@ import { CommandPalette } from '../components/features/CommandPalette';
 import { Terminal } from '../components/features/Terminal';
 import { useKeyboard } from '../hooks/useKeyboard';
 
+// Admin
+import { AdminAuthProvider } from '../admin/AdminAuthContext';
+import { AdminGuard } from '../admin/AdminGuard';
+import { AdminShell } from '../admin/AdminShell';
+import { AdminOverview } from '../admin/pages/AdminOverview';
+import { AdminProjects } from '../admin/pages/AdminProjects';
+import { AdminMessages } from '../admin/pages/AdminMessages';
+import { AdminSkills } from '../admin/pages/AdminSkills';
+import { AdminJourney } from '../admin/pages/AdminJourney';
+import { AdminProfile } from '../admin/pages/AdminProfile';
+
+// Public pages
 import { HomePage }     from '../pages/HomePage';
 import { AboutPage }    from '../pages/AboutPage';
 import { ProjectsPage } from '../pages/ProjectsPage';
@@ -23,7 +35,7 @@ const queryClient = new QueryClient({
   defaultOptions: { queries: { staleTime: 60_000, retry: 2 } },
 });
 
-function AppShell() {
+function PublicShell() {
   const location = useLocation();
   const [paletteOpen, setPaletteOpen]   = useState(false);
   const [terminalOpen, setTerminalOpen] = useState(false);
@@ -33,17 +45,8 @@ function AppShell() {
   const openTerminal  = useCallback(() => setTerminalOpen(true),  []);
   const closeTerminal = useCallback(() => setTerminalOpen(false), []);
 
-  /* Ctrl/Cmd+K → command palette */
-  useKeyboard('k', useCallback((e: KeyboardEvent) => {
-    e.preventDefault();
-    setPaletteOpen((v) => !v);
-  }, []), { ctrl: true });
-
-  /* Ctrl/Cmd+` → terminal */
-  useKeyboard('`', useCallback((e: KeyboardEvent) => {
-    e.preventDefault();
-    setTerminalOpen((v) => !v);
-  }, []), { ctrl: true });
+  useKeyboard('k', useCallback((e: KeyboardEvent) => { e.preventDefault(); setPaletteOpen((v) => !v); }, []), { ctrl: true });
+  useKeyboard('`', useCallback((e: KeyboardEvent) => { e.preventDefault(); setTerminalOpen((v) => !v); }, []), { ctrl: true });
 
   return (
     <>
@@ -61,14 +64,28 @@ function AppShell() {
         </Routes>
       </AnimatePresence>
       <Footer onOpenTerminal={openTerminal} />
-
-      <CommandPalette
-        open={paletteOpen}
-        onClose={closePalette}
-        onOpenTerminal={openTerminal}
-      />
+      <CommandPalette open={paletteOpen} onClose={closePalette} onOpenTerminal={openTerminal} />
       <Terminal open={terminalOpen} onClose={closeTerminal} />
     </>
+  );
+}
+
+function AdminArea() {
+  return (
+    <AdminAuthProvider>
+      <AdminGuard>
+        <Routes>
+          <Route path="/admin" element={<AdminShell />}>
+            <Route index element={<AdminOverview />} />
+            <Route path="projects" element={<AdminProjects />} />
+            <Route path="messages" element={<AdminMessages />} />
+            <Route path="skills"   element={<AdminSkills />}   />
+            <Route path="journey"  element={<AdminJourney />}  />
+            <Route path="profile"  element={<AdminProfile />}  />
+          </Route>
+        </Routes>
+      </AdminGuard>
+    </AdminAuthProvider>
   );
 }
 
@@ -78,7 +95,10 @@ export function App() {
       <ToastProvider>
         <ErrorBoundary>
           <BrowserRouter>
-            <AppShell />
+            <Routes>
+              <Route path="/admin/*" element={<AdminArea />} />
+              <Route path="/*"       element={<PublicShell />} />
+            </Routes>
           </BrowserRouter>
         </ErrorBoundary>
       </ToastProvider>
