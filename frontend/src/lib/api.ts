@@ -1,9 +1,10 @@
 import type {
+import type {
   ProjectSummary, ProjectDetail, ProjectQuery,
   SkillCategory, JourneyMilestone, Profile, ContactInput,
 } from '@portfolio/shared';
 
-const BASE = '/api';
+const BASE = import.meta.env.VITE_API_URL ?? '/api';
 
 async function get<T>(path: string): Promise<T> {
   const res = await fetch(`${BASE}${path}`);
