@@ -8,6 +8,8 @@
     "build": "npm run build -w shared && npm run build -w backend && npm run build -w frontend",
     "typecheck": "npm run build -w shared && npm run typecheck -w backend && npm run typecheck -w frontend",
     "test": "npm run build -w shared && npm test -w backend",
+    "test:frontend": "npm test -w frontend",
+    "test:all": "npm run build -w shared && npm test -w backend && npm test -w frontend",
     "dev:api": "npm run build -w shared && npm run dev -w backend",
     "dev:web": "npm run dev -w frontend"
   }
