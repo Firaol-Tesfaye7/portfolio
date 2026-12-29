@@ -4,34 +4,41 @@ import type { AddressInfo } from 'node:net';
 import type { ContactInput, ProjectQuery } from '@portfolio/shared';
 import { createApp } from '../src/app.js';
 import type { PublicStore } from '../src/services/store.js';
+import { stubDb, rejectAuth, noopAudit } from './helpers.js';
 
 const ORIGIN = 'http://localhost:5173';
 const message = { name: 'Abel', email: 'a@example.com', subject: 'Hello', message: 'A long enough message.' };
 
-/** Uses an in-memory store, so these tests cover HTTP behaviour and not the database. */
 async function start(overrides: Partial<PublicStore> = {}) {
-  const saved: ContactInput[] = [];
+  const saved: ContactInput[]  = [];
   const queries: ProjectQuery[] = [];
+
   const store: PublicStore = {
-    listProjects: async (q) => (queries.push(q), { items: [], total: 0 }),
-    findProject: async () => null,
-    listCategories: async () => [],
+    listProjects:    async (q) => (queries.push(q), { items: [], total: 0 }),
+    findProject:     async ()  => null,
+    listCategories:  async ()  => [],
     listTechnologies: async () => [],
-    listSkills: async () => [],
-    listJourney: async () => [],
-    getProfile: async () => null,
-    saveMessage: async (m) => void saved.push(m),
+    listSkills:      async ()  => [],
+    listJourney:     async ()  => [],
+    getProfile:      async ()  => null,
+    saveMessage:     async (m) => void saved.push(m),
     ...overrides,
   };
-  const server = createApp({ store, webOrigin: ORIGIN }).listen(0);
+
+  const server = createApp({
+    store, db: stubDb, auth: rejectAuth, audit: noopAudit,
+    webOrigin: ORIGIN,
+  }).listen(0);
   await new Promise((resolve) => server.once('listening', resolve));
   const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}/api`;
+
   const send = (body: unknown, origin = ORIGIN) =>
     fetch(`${base}/contact`, {
       method: 'POST',
       headers: { 'content-type': 'application/json', origin },
       body: JSON.stringify(body),
     });
+
   return { base, send, saved, queries, close: () => server.close() };
 }
 

@@ -5,24 +5,16 @@ import type { AddressInfo } from 'node:net';
 import { contactSchema } from '@portfolio/shared';
 import { createApp } from '../src/app.js';
 import { loadEnv } from '../src/config/env.js';
-import type { PublicStore } from '../src/services/store.js';
+import { emptyStore, stubDb, rejectAuth, noopAudit } from './helpers.js';
 
 let server: Server;
 let base: string;
 
-const emptyStore: PublicStore = {
-  listProjects: async () => ({ items: [], total: 0 }),
-  findProject: async () => null,
-  listCategories: async () => [],
-  listTechnologies: async () => [],
-  listSkills: async () => [],
-  listJourney: async () => [],
-  getProfile: async () => null,
-  saveMessage: async () => {},
-};
-
 before(async () => {
-  server = createApp({ store: emptyStore, webOrigin: 'http://localhost:5173' }).listen(0);
+  server = createApp({
+    store: emptyStore, db: stubDb, auth: rejectAuth, audit: noopAudit,
+    webOrigin: 'http://localhost:5173',
+  }).listen(0);
   await new Promise((resolve) => server.once('listening', resolve));
   base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
 });
@@ -56,7 +48,7 @@ test('malformed and oversized bodies are refused without stack traces', async ()
 
 test('environment validation names bad variables but not values', () => {
   assert.throws(
-    () => loadEnv({ DATABASE_URL: 'secret-value', WEB_ORIGIN: 'http://localhost:5173' }),
+    () => loadEnv({ DATABASE_URL: 'secret-value', WEB_ORIGIN: 'http://localhost:5173', SESSION_SECRET: 'x'.repeat(32) }),
     (e: Error) => e.message.includes('DATABASE_URL') && !e.message.includes('secret-value'),
   );
 });
