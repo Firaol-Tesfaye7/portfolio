@@ -37,8 +37,7 @@
     <script>
       (function () {
         var stored = localStorage.getItem('portfolio-theme');
-        var preferred = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        document.documentElement.setAttribute('data-theme', stored || preferred);
+        document.documentElement.setAttribute('data-theme', stored || 'dark');
       })();
     </script>
   </head>
