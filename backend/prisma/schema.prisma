@@ -1,0 +1,185 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ProjectStatus {
+  COMPLETED
+  IN_PROGRESS
+  ACADEMIC
+  EXPERIMENT
+  CONCEPT
+}
+
+enum PublishState {
+  DRAFT
+  PUBLISHED
+}
+
+model AdminUser {
+  id           String     @id @default(uuid())
+  email        String     @unique
+  passwordHash String
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  sessions     Session[]
+  auditLogs    AuditLog[]
+}
+
+model Session {
+  id        String    @id @default(uuid())
+  tokenHash String    @unique
+  csrfToken String
+  userId    String
+  user      AdminUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model AuditLog {
+  id        String     @id @default(uuid())
+  userId    String?
+  user      AdminUser? @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action    String
+  entity    String
+  entityId  String?
+  createdAt DateTime   @default(now())
+
+  @@index([createdAt])
+}
+
+model ProjectCategory {
+  id       String    @id @default(uuid())
+  slug     String    @unique
+  name     String    @unique
+  projects Project[]
+}
+
+model Project {
+  id            String              @id @default(uuid())
+  slug          String              @unique
+  title         String
+  summary       String
+  status        ProjectStatus
+  publishState  PublishState        @default(DRAFT)
+  featured      Boolean             @default(false)
+  repositoryUrl String?
+  demoUrl       String?
+  architecture  Json?
+  categoryId    String
+  category      ProjectCategory     @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  technologies  ProjectTechnology[]
+  images        ProjectImage[]
+  sections      ProjectSection[]
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @updatedAt
+
+  @@index([publishState, featured])
+  @@index([categoryId])
+}
+
+model Technology {
+  id       String              @id @default(uuid())
+  slug     String              @unique
+  name     String              @unique
+  projects ProjectTechnology[]
+}
+
+model ProjectTechnology {
+  projectId    String
+  technologyId String
+  project      Project    @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  technology   Technology @relation(fields: [technologyId], references: [id], onDelete: Cascade)
+
+  @@id([projectId, technologyId])
+  @@index([technologyId])
+}
+
+model ProjectImage {
+  id        String  @id @default(uuid())
+  projectId String
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  url       String
+  alt       String
+  sortOrder Int     @default(0)
+
+  @@index([projectId])
+}
+
+model ProjectSection {
+  id        String  @id @default(uuid())
+  projectId String
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  kind      String
+  body      String
+  sortOrder Int     @default(0)
+
+  @@unique([projectId, kind])
+}
+
+model SkillCategory {
+  id        String  @id @default(uuid())
+  name      String  @unique
+  sortOrder Int     @default(0)
+  skills    Skill[]
+}
+
+model Skill {
+  id         String        @id @default(uuid())
+  name       String        @unique
+  visible    Boolean       @default(true)
+  sortOrder  Int           @default(0)
+  categoryId String
+  category   SkillCategory @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+
+  @@index([categoryId])
+}
+
+model JourneyMilestone {
+  id          String   @id @default(uuid())
+  title       String
+  description String
+  kind        String
+  dateLabel   String?
+  visible     Boolean  @default(false)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Profile {
+  id        Int      @id @default(1)
+  headline  String
+  intro     String
+  biography String
+  email     String?
+  githubUrl String?
+  telegram  String?
+  updatedAt DateTime @updatedAt
+}
+
+model ContactMessage {
+  id         String    @id @default(uuid())
+  name       String
+  email      String
+  subject    String
+  message    String
+  readAt     DateTime?
+  archivedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([createdAt])
+}
+
+model SiteSetting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+}

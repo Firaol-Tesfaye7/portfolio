@@ -1,0 +1,13 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-surface: #0b0d12;
+  --color-ink: #eceef3;
+  --color-accent: #5b9dff;
+  --font-display: 'Iowan Old Style', Georgia, serif;
+}
+
+body {
+  background: var(--color-surface);
+  color: var(--color-ink);
+}

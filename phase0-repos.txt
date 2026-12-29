@@ -1,0 +1,20 @@
+Typeprint | lang=Go | fork=False | archived=False | pushed=2026-12-28T19:41:42Z | sizeKB=44 | topics= | desc=Go-based typing fingerprint analyzer with SQLite history and a desktop interface.
+PATHFINDER | lang=Python | fork=False | archived=False | pushed=2026-12-28T19:28:17Z | sizeKB=24 | topics= | desc=Read-only AWS IAM attack path analyzer for identifying privilege escalation and access risks.
+Firaol-Tesfaye7 | lang= | fork=False | archived=False | pushed=2026-12-28T18:45:21Z | sizeKB=23 | topics= | desc=
+CyberLog-Analyzer | lang=Python | fork=False | archived=False | pushed=2026-12-28T14:13:52Z | sizeKB=335 | topics= | desc=Log analysis and threat-indicator detection using Flex, C, Python, Flask, and SQLite.
+cpplex | lang=C | fork=False | archived=False | pushed=2026-12-28T07:44:19Z | sizeKB=20 | topics= | desc=A C/C++ lexical analyzer built with Flex and C, featuring token recognition, lexical error detection, test cases, and a web-based interface.
+LibraDesk | lang=C# | fork=False | archived=False | pushed=2026-12-20T16:43:13Z | sizeKB=144 | topics= | desc=A desktop-based Library Management System built with C# and .NET.
+MediSchedule | lang=C# | fork=False | archived=False | pushed=2026-12-20T06:07:15Z | sizeKB=83 | topics= | desc=A C# Windows Forms medical appointment scheduler built with .NET 10.
+TodoListApp | lang=C# | fork=False | archived=False | pushed=2026-12-19T16:14:32Z | sizeKB=60 | topics= | desc=A professional To-Do List desktop application built with C# Windows Forms and .NET 10.
+Clinic-Appointment-Management-and-Emergency-Triage-System | lang=C# | fork=False | archived=False | pushed=2026-12-11T06:10:42Z | sizeKB=1402 | topics= | desc=Enhanced emergency triage, nurse assignment, assessment workflows, appointment management, and real-time SignalR notifications. Improved clinical audit logging, priority handling, workload limits, concurrency protection, unread notification tracking, and overall system reliability and user experience.
+Face-Mask-Detection | lang=Python | fork=False | archived=False | pushed=2026-12-07T16:14:38Z | sizeKB=8768 | topics= | desc=
+ClinicAppointmentSystem | lang=C# | fork=False | archived=False | pushed=2026-10-30T07:52:43Z | sizeKB=1154 | topics= | desc=A web-based system for managing clinic appointments, patient registration, doctor schedules, and emergency triage efficiently
+Boku_Restaurant | lang=TypeScript | fork=False | archived=False | pushed=2026-07-19T18:15:43Z | sizeKB=307 | topics= | desc=
+Nekemte_Delivery | lang=PHP | fork=False | archived=False | pushed=2026-07-19T18:08:44Z | sizeKB=4505 | topics= | desc=
+traffic-simulator-3d | lang=C++ | fork=False | archived=False | pushed=2026-07-19T18:02:14Z | sizeKB=1793 | topics= | desc=3D Traffic Simulator developed using C++ and OpenGL as a Computer Graphics course project
+RTES-both-boards-pic-and-arduino-for-CALCULATOR | lang=Assembly | fork=False | archived=False | pushed=2026-07-19T17:06:06Z | sizeKB=109 | topics= | desc=
+nekemte-city-administration | lang=JavaScript | fork=False | archived=False | pushed=2026-07-19T07:50:38Z | sizeKB=52612 | topics= | desc=A modern full-stack City Administration Management System for Nekemte, built with React, Node.js, Express, and MongoDB.
+Face_Mask_Detection_AI | lang=TypeScript | fork=False | archived=False | pushed=2026-06-03T16:27:06Z | sizeKB=161420 | topics= | desc=
+Super-App | lang=TypeScript | fork=False | archived=False | pushed=2026-05-03T18:42:37Z | sizeKB=180 | topics= | desc=
+EthioSmart | lang=TypeScript | fork=False | archived=False | pushed=2026-04-29T09:33:40Z | sizeKB=264 | topics= | desc=EthioSmart is an AI-powered student platform that combines university management, GPA tracking, study assistance, food ordering with images and prices, a student marketplace, and an admin dashboard into one smart ecosystem that helps students manage academics, services, and opportunities in a single system.
+Food-Ordering-System-Java | lang= | fork=False | archived=False | pushed=2026-01-20T16:09:04Z | sizeKB=129 | topics= | desc=A Java-based Food Ordering System using MVC architecture
