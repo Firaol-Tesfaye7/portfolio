@@ -1,5 +1,5 @@
 import { Prisma, PrismaClient } from '@prisma/client';
-import type { ProjectSummary } from '@portfolio/shared';
+import type { ProjectSummary, SkillCategory, JourneyMilestone, Profile } from '@portfolio/shared';
 import type { PublicStore } from './store.js';
 
 const include = {
@@ -60,6 +60,60 @@ export function createPrismaStore(db: PrismaClient): PublicStore {
         architecture: row.architecture,
         sections: row.sections.map((s) => ({ kind: s.kind, body: s.body })),
         images: row.images.map((i) => ({ url: i.url, alt: i.alt })),
+      };
+    },
+
+    async listCategories() {
+      return db.projectCategory.findMany({ orderBy: { name: 'asc' } });
+    },
+
+    async listTechnologies() {
+      const rows = await db.technology.findMany({
+        where: { projects: { some: { project: { publishState: 'PUBLISHED' } } } },
+        orderBy: { name: 'asc' },
+      });
+      return rows;
+    },
+
+    async listSkills() {
+      const categories = await db.skillCategory.findMany({
+        where: { skills: { some: { visible: true } } },
+        include: { skills: { where: { visible: true }, orderBy: { sortOrder: 'asc' } } },
+        orderBy: { sortOrder: 'asc' },
+      });
+      return categories.map((c): SkillCategory => ({
+        id: c.id,
+        name: c.name,
+        sortOrder: c.sortOrder,
+        skills: c.skills.map((s) => ({ id: s.id, name: s.name, sortOrder: s.sortOrder })),
+      }));
+    },
+
+    async listJourney() {
+      const rows = await db.journeyMilestone.findMany({
+        where: { visible: true },
+        orderBy: { sortOrder: 'asc' },
+      });
+      return rows.map((m): JourneyMilestone => ({
+        id: m.id,
+        title: m.title,
+        description: m.description,
+        kind: m.kind,
+        dateLabel: m.dateLabel,
+        sortOrder: m.sortOrder,
+      }));
+    },
+
+    async getProfile() {
+      const p = await db.profile.findUnique({ where: { id: 1 } });
+      if (!p) return null;
+      return {
+        headline: p.headline,
+        intro: p.intro,
+        biography: p.biography,
+        email: p.email,
+        githubUrl: p.githubUrl,
+        telegram: p.telegram,
       };
     },
 

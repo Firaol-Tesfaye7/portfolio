@@ -13,6 +13,11 @@ let base: string;
 const emptyStore: PublicStore = {
   listProjects: async () => ({ items: [], total: 0 }),
   findProject: async () => null,
+  listCategories: async () => [],
+  listTechnologies: async () => [],
+  listSkills: async () => [],
+  listJourney: async () => [],
+  getProfile: async () => null,
   saveMessage: async () => {},
 };
 

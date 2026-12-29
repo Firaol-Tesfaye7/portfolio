@@ -15,6 +15,11 @@ async function start(overrides: Partial<PublicStore> = {}) {
   const store: PublicStore = {
     listProjects: async (q) => (queries.push(q), { items: [], total: 0 }),
     findProject: async () => null,
+    listCategories: async () => [],
+    listTechnologies: async () => [],
+    listSkills: async () => [],
+    listJourney: async () => [],
+    getProfile: async () => null,
     saveMessage: async (m) => void saved.push(m),
     ...overrides,
   };

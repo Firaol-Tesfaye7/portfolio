@@ -52,3 +52,36 @@ export interface ProjectDetail extends ProjectSummary {
   sections: { kind: string; body: string }[];
   images: { url: string; alt: string }[];
 }
+
+/* ── Skills ─────────────────────────────────────────────────────────────── */
+export interface Skill {
+  id: string;
+  name: string;
+  sortOrder: number;
+}
+export interface SkillCategory {
+  id: string;
+  name: string;
+  sortOrder: number;
+  skills: Skill[];
+}
+
+/* ── Journey ─────────────────────────────────────────────────────────────── */
+export interface JourneyMilestone {
+  id: string;
+  title: string;
+  description: string;
+  kind: string;
+  dateLabel: string | null;
+  sortOrder: number;
+}
+
+/* ── Profile ─────────────────────────────────────────────────────────────── */
+export interface Profile {
+  headline: string;
+  intro: string;
+  biography: string;
+  email: string | null;
+  githubUrl: string | null;
+  telegram: string | null;
+}

@@ -38,8 +38,7 @@ function AnimatedRoutes({ onOpenPalette }: { onOpenPalette: () => void }) {
           <Route path="/skills"   element={<SkillsPage />} />
           <Route path="/journey"  element={<JourneyPage />} />
           <Route path="/contact"  element={<ContactPage />} />
-          <Route path="*"         element={<NotFoundPage />} />
-        </Routes>
+          <Route path="*"         element={<NotFoundPage />} />        </Routes>
       </AnimatePresence>
       <Footer />
     </>
